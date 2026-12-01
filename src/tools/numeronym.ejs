@@ -1,0 +1,126 @@
+          <%- partial('_breadcrumbs') %>
+
+          <script type="text/javascript">
+            const rxSymbol = /[^a-zA-Z0-9]/;
+            const rxSymbolNotWorkaround = /[^a-zA-Z0-9:,\-]/;
+            const rxWord = /^[a-zA-Z0-9]+$/;
+            const rxWorkaround = /[:\-\,]/;
+            const workaround = [':', '-', ','];
+
+            function encodeNumeronym() {
+              const text = document.getElementById('to-encode').value;
+              const options = {
+                symbols: {
+                  contain: document.getElementById('option-symbols-contain').checked,
+                  surround: document.getElementById('option-symbols-surround').checked,
+                  workaround: document.getElementById('option-symbols-workaround').checked,
+                },
+                zeros: document.getElementById('option-zeros').checked,
+              };
+
+              const encoded = text.split(' ').map(encodeWord.bind(undefined, options)).join(' ');
+
+              document.getElementById('encoded').value = encoded;
+            }
+
+            function encodeWord(options, word) {
+              console.log({ options, word });
+              let prefix = '';
+              let suffix = '';
+
+              if (word.length <= 1) {
+                return word;
+              }
+
+              while (options.symbols.surround && rxSymbol.test(word[0])) {
+                prefix += word[0];
+                word = word.slice(1);
+              }
+              while (options.symbols.surround && rxSymbol.test(word[word.length - 1])) {
+                suffix = word[word.length - 1] + suffix;
+                word = word.slice(0, -1);
+              }
+              console.log({ prefix, suffix, word });
+
+              if (word.length === 2) {
+                return options.zeros ? `${word[0]}0${word[1]}` : word;
+              } else {
+                if (options.symbols.workaround && rxWorkaround.test(word)) {
+                  workaround.forEach(symbol => {
+                    if (word.includes(symbol)) {
+                      const toEncode = word.split(symbol);
+                      word = toEncode.map(part => encodeWord(options, part)).join(symbol);
+                      console.log({ symbol, toEncode, word });
+                    }
+                  });
+                }
+
+                if (options.symbols.contain) {
+                  if (rxSymbol.test(word)) {
+                    return `${prefix}${word}${suffix}`;
+                  }
+                } else {
+                  if (options.symbols.workaround && rxWorkaround.test(word) && !rxSymbolNotWorkaround.test(word)) {
+                    return `${prefix}${word}${suffix}`;
+                  }
+                }
+
+                return `${prefix}${word[0]}${word.length - 2}${word[word.length - 1]}${suffix}`;
+              }
+            }
+
+            function clearForm() {
+              document.getElementById('to-encode').value = '';
+              document.getElementById('option-zeros').checked = true;
+              document.getElementById('option-symbols-contain').checked = true;
+              document.getElementById('option-symbols-surround').checked = true;
+              document.getElementById('option-symbols-workaround').checked = true;
+              document.getElementById('encoded').value = '';
+            }
+          </script>
+
+          <section id="numeronym-encoder" style="border-top: 0; margin-top: 0; padding-top: 0;">
+						<header class="major">
+							<h2>Numeronym Encoder</h2>
+						</header>
+						<p>
+              This is a simple tool that converts a string of text into numeronyms.
+              A numeronym is a number-based abbreviation of a word, where the number represents the count of letters between the first and last letters (e.g., i18n, l10n).
+              It's a fun way to encode messages, though decoding them can be a bit tricky.
+            </p>
+            <div class="row gtr-uniform gtr-50" style="margin-bottom: 4em;">
+              <div class="col-12 col-12-xsmall">
+                <input type="text" name="to-encode" id="to-encode" value="" placeholder="Text to Encode" />
+              </div>
+              <div class="col-6 col-12-small">
+                <input type="checkbox" id="option-zeros" name="option-zeros" checked>
+                <label for="option-zeros">Include zeros for two-letter words</label>
+              </div>
+              <div class="col-6 col-12-small">
+                <input type="checkbox" id="option-symbols-surround" name="option-symbols-surround" checked>
+                <label for="option-symbols-surround">Ignore symbols surrounding words</label>
+              </div>
+              <div class="col-6 col-12-small">
+                <input type="checkbox" id="option-symbols-contain" name="option-symbols-contain" checked>
+                <label for="option-symbols-contain">Ignore words containing symbols</label>
+              </div>
+              <div class="col-6 col-12-small">
+                <input type="checkbox" id="option-symbols-workaround" name="option-symbols-workaround" checked>
+                <label for="option-symbols-workaround">Encode around some symbols (<code>:-,</code>)</label>
+              </div>
+              <div class="col-12 col-12-xsmall">
+                <input type="text" name="encoded" id="encoded" value="" placeholder="Encoded Text" />
+              </div>
+              <div class="col-12">
+                <ul class="actions">
+                  <li><input type="submit" value="Encode" class="primary" onclick="encodeNumeronym()" /></li>
+                  <li><input type="reset" value="Clear" onclick="clearForm()" /></li>
+                </ul>
+              </div>
+            </div>
+            <div class="box alt">
+              <div class="row gtr-50 gtr-uniform">
+                <div class="col-12"><span class="image fit"><img src="/images/fulls/numbers.jpg" alt="" /></span></div>
+              </div>
+            </div>
+					</section>
