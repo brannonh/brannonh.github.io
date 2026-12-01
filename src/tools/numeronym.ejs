@@ -7,26 +7,35 @@
             const rxWorkaround = /[:\-\,]/;
             const workaround = [':', '-', ','];
 
-            function encodeNumeronym() {
+            function encode() {
               const text = document.getElementById('to-encode').value;
               const options = {
                 symbols: {
                   contain: document.getElementById('option-symbols-contain').checked,
+                  strip: document.getElementById('option-symbols-strip').checked,
                   surround: document.getElementById('option-symbols-surround').checked,
                   workaround: document.getElementById('option-symbols-workaround').checked,
                 },
                 zeros: document.getElementById('option-zeros').checked,
               };
 
-              const encoded = text.split(' ').map(encodeWord.bind(undefined, options)).join(' ');
+              const encoded = text.split('\n').map(encodeLine.bind(undefined, options)).join('\n');
 
               document.getElementById('encoded').value = encoded;
+            }
+
+            function encodeLine(options, line) {
+              return line.split(' ').map(encodeWord.bind(undefined, options)).join(' ');
             }
 
             function encodeWord(options, word) {
               console.log({ options, word });
               let prefix = '';
               let suffix = '';
+
+              if (options.symbols.strip) {
+                word = word.replace(/'/g, '');
+              }
 
               if (word.length <= 1) {
                 return word;
@@ -73,6 +82,7 @@
               document.getElementById('to-encode').value = '';
               document.getElementById('option-zeros').checked = true;
               document.getElementById('option-symbols-contain').checked = true;
+              document.getElementById('option-symbols-strip').checked = true;
               document.getElementById('option-symbols-surround').checked = true;
               document.getElementById('option-symbols-workaround').checked = true;
               document.getElementById('encoded').value = '';
@@ -84,17 +94,22 @@
 							<h2>Numeronym Encoder</h2>
 						</header>
 						<p>
-              This is a simple tool that converts a string of text into numeronyms.
-              A numeronym is a number-based abbreviation of a word, where the number represents the count of letters between the first and last letters (e.g., i18n, l10n).
-              It's a fun way to encode messages, though decoding them can be a bit tricky.
+              This simple tool converts strings of text into numeronyms.
+              A numeronym is a number-based abbreviation of a word, where the number represents the count of letters between the first and last letters.
+              <code>i18n</code> and <code>l10n</code> are the most common examples (internationalization and localization, respectively).
             </p>
+            <p>It's a fun way to encode messages, though <em>decoding</em> them can be a bit tricky.</p>
             <div class="row gtr-uniform gtr-50" style="margin-bottom: 4em;">
-              <div class="col-12 col-12-xsmall">
-                <input type="text" name="to-encode" id="to-encode" value="" placeholder="Text to Encode" />
+              <div class="col-12">
+                <textarea name="to-encode" id="to-encode" placeholder="Text to Encode" rows="3"></textarea>
               </div>
               <div class="col-6 col-12-small">
                 <input type="checkbox" id="option-zeros" name="option-zeros" checked>
                 <label for="option-zeros">Include zeros for two-letter words</label>
+              </div>
+              <div class="col-6 col-12-small">
+                <input type="checkbox" id="option-symbols-strip" name="option-symbols-strip" checked>
+                <label for="option-symbols-strip">Strip some symbols (<code>'</code>)</label>
               </div>
               <div class="col-6 col-12-small">
                 <input type="checkbox" id="option-symbols-surround" name="option-symbols-surround" checked>
@@ -108,13 +123,13 @@
                 <input type="checkbox" id="option-symbols-workaround" name="option-symbols-workaround" checked>
                 <label for="option-symbols-workaround">Encode around some symbols (<code>:-,</code>)</label>
               </div>
-              <div class="col-12 col-12-xsmall">
-                <input type="text" name="encoded" id="encoded" value="" placeholder="Encoded Text" />
+              <div class="col-12">
+                <textarea name="encoded" id="encoded" placeholder="Encoded Text" rows="3"></textarea>
               </div>
               <div class="col-12">
                 <ul class="actions">
-                  <li><input type="submit" value="Encode" class="primary" onclick="encodeNumeronym()" /></li>
-                  <li><input type="reset" value="Clear" onclick="clearForm()" /></li>
+                  <li><input type="submit" value="Encode" class="primary" onclick="encode()" /></li>
+                  <li><input type="reset" value="Reset" onclick="clearForm()" /></li>
                 </ul>
               </div>
             </div>
