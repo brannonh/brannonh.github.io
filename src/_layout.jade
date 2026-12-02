@@ -1,0 +1,51 @@
+doctype html
+
+html
+  head
+    title= `${siteTitle}${ title ? ' - ' + title : ''}`
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1, user-scalable=no")
+    link(rel="stylesheet" href="/assets/css/main.css")
+    link(rel="stylesheet" href="/assets/css/custom.css")
+  body.is-preload
+
+    // Header
+    header#header
+      .inner
+        a.image.avatar(href="#")
+          img(src="/images/avatar.png" alt="")
+        h1
+          strong I am Brannon
+          | , a full-stack
+          br
+          |senior software engineer.
+
+    #main
+      != yield
+
+    footer#footer
+      .inner
+        ul.icons
+          //- li
+          //-   a(href="#" class="icon brands fa-twitter")
+          //-     span.label Twitter
+          li
+            a.icon.brands.fa-github(href="https://github.com/brannonh")
+              span.label GitHub
+          li
+            a.icon.brands.fa-linkedin(href="https://www.linkedin.com/in/brannonhall")
+              span.label LinkedIn
+          li
+            a.icon.solid.fa-envelope(href="mailto:brannon.hall+github@gmail.com")
+              span.label Email
+        ul.copyright
+          li &copy; Brannon Hall
+          li Design:
+            a(href="https://html5up.net") HTML5 UP
+
+    script(src="/assets/js/jquery.min.js")
+    script(src="/assets/js/jquery.poptrox.min.js")
+    script(src="/assets/js/browser.min.js")
+    script(src="/assets/js/breakpoints.min.js")
+    script(src="/assets/js/util.js")
+    script(src="/assets/js/main.js")

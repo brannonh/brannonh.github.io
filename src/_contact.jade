@@ -1,0 +1,32 @@
+section#contact
+	h2 Get In Touch
+	p I'm happy to hear from you. Feel free to reach out with any questions or opportunities.
+	.row
+		.col-8.col-12-small
+			form#contact-form(method="post" action="https://formspree.io/f/xdegrpvo")
+				.row.gtr-uniform.gtr-50
+					.col-6.col-12-xsmall
+						input(type="text" name="name" id="name" placeholder="Name")
+					.col-6.col-12-xsmall
+						input(type="email" name="email" id="email" placeholder="Email")
+					.col-12
+						textarea(name="message" id="message" placeholder="Message" rows="4")
+			div
+				small All submissions are handled by Formspree.
+			ul.actions
+				li
+					input(type="submit" form="contact-form" value="Send Message")
+		.col-4.col-12-small
+			ul.labeled-icons
+				li
+					h3.icon.solid.fa-home
+						span.label Location
+					| Mississippi
+					br
+					| United States
+					br
+					small (by way of Chicago)
+				li
+					h3.icon.solid.fa-envelope
+						span.label Email
+					a(href="mailto:brannon.hall+github@gmail.com") brannon.hall+github@gmail.com

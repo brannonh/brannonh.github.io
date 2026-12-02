@@ -1,0 +1,50 @@
+!= partial('_breadcrumbs')
+
+section#numeronym-encoder(style="border-top: 0; margin-top: 0; padding-top: 0;")
+  header.major
+    h2 Numeronym Encoder
+    p This simple tool converts strings of text into numeronyms.
+      | A numeronym is a number-based abbreviation of a word, where the number represents the count of letters between the first and last letters.
+      code i18n
+      | and
+      code l10n
+      | are the most common examples (internationalization and localization, respectively).
+    p It's a fun way to encode messages, though
+      em decoding
+      | them can be a bit tricky.
+    .row.gtr-uniform.gtr-50(style="margin-bottom: 4em;")
+      .col-12
+        textarea(name="to-encode" id="to-encode" placeholder="Text to Encode" rows="3")
+      .col-6.col-12-small
+        input(type="checkbox" id="option-zeros" name="option-zeros" checked)
+        label(for="option-zeros") Include zeros for two-letter words
+      .col-6.col-12-small
+        input(type="checkbox" id="option-symbols-strip" name="option-symbols-strip" checked)
+        label(for="option-symbols-strip") Strip some symbols (
+          code '
+          | )
+      .col-6.col-12-small
+        input(type="checkbox" id="option-symbols-surround" name="option-symbols-surround" checked)
+        label(for="option-symbols-surround") Ignore symbols surrounding words
+      .col-6.col-12-small
+        input(type="checkbox" id="option-symbols-contain" name="option-symbols-contain" checked)
+        label(for="option-symbols-contain") Ignore words containing symbols
+      .col-6.col-12-small
+        input(type="checkbox" id="option-symbols-workaround" name="option-symbols-workaround" checked)
+        label(for="option-symbols-workaround") Encode around some symbols (
+          code :-,
+          | )
+      .col-12
+        textarea(name="encoded" id="encoded" placeholder="Encoded Text" rows="3")
+      .col-12
+        ul.actions
+          li
+            input.primary(type="submit" value="Encode" onclick="encode()")
+          li
+            input(type="reset" value="Reset" onclick="resetForm()")
+    .box.alt
+      .row.gtr-50.gtr-uniform
+        .col-12
+          span.image.fit
+            img(src="/images/fulls/numbers.jpg" alt="")
+script(src="/assets/js/numeronym.js")
